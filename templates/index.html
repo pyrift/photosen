@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid" data-aos="fade" data-aos-delay="500">
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-lg-4">
+            <div class="image-wrap-2">
+                <div class="image-info">
+                    <h2 class="mb-3">{{ post.title }}</h2>
+                    <a href="{% url 'photo' post.id %}" class="btn btn-outline-white py-2 px-4">More Photos</a>
+                </div>
+                <img src="{{ post.image.url }}" alt="Image" class="img-fluid" fetchpriority="high" decoding="sync">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
